@@ -70,6 +70,29 @@ NTSTATUS sys_NtProtectVirtualMemory(
 }
 """
 
+def generate_delay_syscall_stub() -> str:
+    return r"""
+// Syscall stub cho NtDelayExecution
+__attribute__((naked)) DWORD syscall_stub_2args(DWORD ssn, DWORD64 a1, DWORD64 a2) {
+    __asm__ __volatile__ (
+        "mov %rdx, %r10\n\t"      // arg1 -> r10 (Alertable)
+        "mov %r8, %rdx\n\t"       // arg2 -> rdx (DelayInterval)
+        "mov %ecx, %eax\n\t"      // ssn -> eax
+        "syscall\n\t"
+        "ret\n\t"
+    );
+}
+
+NTSTATUS sys_NtDelayExecution(BOOLEAN Alertable, PLARGE_INTEGER DelayInterval) {
+    static DWORD ssn = 0;
+    if (!ssn) {
+        ssn = get_ssn("NtDelayExecution");
+        if (!ssn) return -1;
+    }
+    return syscall_stub_2args(ssn, (DWORD64)Alertable, (DWORD64)DelayInterval);
+}
+"""
+
 __all__ = [
     "generate_syscall_stub",
 ]

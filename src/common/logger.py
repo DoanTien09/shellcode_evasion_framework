@@ -264,6 +264,7 @@ class _LoggerRegistry:
             # Rotating file handler (text)
             safe_name = name.replace(".", "_").replace("/", "_")
             text_file = self._log_dir / f"{safe_name}.log"
+            text_file.parent.mkdir(parents=True, exist_ok=True) 
             file_handler = logging.handlers.RotatingFileHandler(
                 filename=str(text_file),
                 maxBytes=self._max_bytes,

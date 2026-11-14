@@ -90,8 +90,9 @@ static void xor_decode_string(
     const unsigned char* encoded, unsigned int len,
     unsigned int xor_key, char* output
 ) {{
+    volatile unsigned int v_key = xor_key;
     for (unsigned int i = 0; i < len; i++) {{
-        output[i] = (char)(encoded[i] ^ xor_key);
+        output[i] = (char)(encoded[i] ^ v_key);
     }}
     output[len] = '\\0';
 }}

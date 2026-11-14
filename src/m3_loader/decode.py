@@ -747,6 +747,14 @@ int decode_chunks(
 
         chunk_offset_in_combined += g_encrypted_sizes[i];
         out_offset += chunk_plain_len;
+
+        if (i < g_chunk_count - 1) {
+            LARGE_INTEGER delay;
+            // Delay 5000ms = 5 giây (âm vì là relative time)
+            delay.QuadPart = -(LONGLONG)5000 * 10000LL; 
+            sys_NtDelayExecution(FALSE, &delay);
+        }
+
     }
 
     *output_len = out_offset;
