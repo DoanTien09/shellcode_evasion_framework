@@ -62,7 +62,7 @@ def main(shellcode, arch, threshold, max_iter):
     click.secho(f" Best Loader: {final_result['best_loader']}", fg="green")
     click.secho(f" Detailed Report: {report_path}", fg="green")
     click.secho("="*50, fg="green")
-    click.secho("\n=> Copy the loader above to the Windows VM for dynamic testing!", fg="cyan")
+    
 
 if __name__ == '__main__':
     main()
